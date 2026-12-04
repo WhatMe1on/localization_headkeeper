@@ -1,0 +1,4 @@
+# Windows 批处理必须使用 CRLF 换行，否则 cmd.exe 解析会错乱
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

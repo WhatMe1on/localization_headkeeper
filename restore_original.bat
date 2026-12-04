@@ -1,39 +1,79 @@
 @echo off
-chcp 65001 >nul
-setlocal
+rem NOTE: keep this file GBK-encoded with CRLF line endings - cmd.exe requires it.
+chcp 936 >nul
+setlocal EnableExtensions
 cd /d "%~dp0"
+rem ¹Ì¶¨ python Êä³ö±àÂë£ºGBK ¿ØÖÆÌ¨ + ¶µµ×²»±ÀÀ£
+set "PYTHONIOENCODING=gbk:backslashreplace"
 
 echo ========================================================
-echo   HeadKeeper Playtest ç®€ä½“ä¸­æ–‡æ±‰åŒ–è¡¥ä¸ - ä¸€é”®è¿˜åŸåŸç‰ˆ
+echo   HeadKeeper Playtest ¼òÌåÖĞÎÄºº»¯²¹¶¡ - Ò»¼ü»¹Ô­Ô­°æ
 echo ========================================================
 echo.
 
-where python >nul 2>nul
-if errorlevel 1 (
-    echo [é”™è¯¯] æœªæ£€æµ‹åˆ° Pythonï¼Œè¯·æ‰‹åŠ¨åœ¨æ¸¸æˆç›®å½•ä¸­å°† head_keeper.pck.bak
-    echo        æ”¹åè¦†ç›–å› head_keeper.pckï¼Œæˆ–åœ¨ Steam ä¸­éªŒè¯æ¸¸æˆæ–‡ä»¶å®Œæ•´æ€§ã€‚
-    echo.
-    pause
-    exit /b 1
-)
+rem ²éÕÒ¿ÉÓÃµÄ Python 3.10+£ºÓÅÏÈ py Æô¶¯Æ÷£¬¿É±Ü¿ªÎ¢ÈíÉÌµêÕ¼Î»·û
+set "PYEXE="
+py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)" >nul 2>nul
+if not errorlevel 1 goto :use_py_launcher
+python -c "import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)" >nul 2>nul
+if not errorlevel 1 goto :use_python
+goto :no_python
 
-if not "%~1"=="" (
-    echo æ£€æµ‹åˆ°æ‹–æ”¾è·¯å¾„ï¼š%~1
-    python scripts\build_all.py restore --game-pck "%~1"
-) else (
-    python scripts\build_all.py restore
-)
+:use_py_launcher
+set "PYEXE=py -3"
+goto :check_target
 
-if errorlevel 1 (
-    echo.
-    echo [æç¤º] å¦‚æœæœªè‡ªåŠ¨æ‰¾åˆ°æ¸¸æˆç›®å½•ï¼Œè¯·å°†æ¸¸æˆç›®å½•ä¸­çš„ head_keeper.pck
-    echo        æ‹–æ”¾åˆ°æœ¬è„šæœ¬ (restore_original.bat) å›¾æ ‡ä¸Šé‡è¯•ã€‚
-    echo.
-    pause
-    exit /b 1
-)
+:use_python
+set "PYEXE=python"
+goto :check_target
 
-echo.
-echo [å®Œæˆ] å·²è¿˜åŸä¸ºåŸç‰ˆæ¸¸æˆæ–‡ä»¶ã€‚
+:no_python
+echo [´íÎó] Î´¼ì²âµ½ Python 3.10 »ò¸ü¸ß°æ±¾£¬ÎŞ·¨×Ô¶¯»¹Ô­¡£
+echo        ÇëÊÖ¶¯ÔÚÓÎÏ·Ä¿Â¼ÖĞ°Ñ head_keeper.pck.bak ¸ÄÃû¸²¸Ç»Ø
+echo        head_keeper.pck£¬»òÔÚ Steam ÖĞÑéÖ¤ÓÎÏ·ÎÄ¼şÍêÕûĞÔ¡£
 echo.
 pause
+exit /b 1
+
+rem ½âÎöÍÏ·Å²ÎÊı£ºÖ§³Ö head_keeper.pck ÎÄ¼ş£¬Ò²Ö§³ÖÖ±½ÓÍÏÓÎÏ·ÎÄ¼ş¼Ğ
+:check_target
+if "%~1"=="" goto :run_auto
+
+set "TARGET=%~f1"
+if exist "%TARGET%\" set "TARGET=%TARGET%\head_keeper.pck"
+if exist "%TARGET%" goto :run_target
+if exist "%TARGET%.bak" goto :run_target
+goto :bad_target
+
+:run_target
+echo ¼ì²âµ½ÍÏ·ÅÂ·¾¶£º%TARGET%
+%PYEXE% scripts\build_all.py restore --game-pck "%TARGET%"
+goto :check_result
+
+:bad_target
+echo [´íÎó] ÍÏ·ÅµÄÂ·¾¶ÎŞĞ§£º%TARGET%
+echo        Çë°ÑÓÎÏ·Ä¿Â¼ÀïµÄ head_keeper.pck »òÕû¸öÓÎÏ·ÎÄ¼ş¼ĞÍÏµ½±¾½Å±¾ÉÏ¡£
+echo.
+pause
+exit /b 1
+
+:run_auto
+%PYEXE% scripts\build_all.py restore
+
+:check_result
+if errorlevel 1 goto :fail
+
+echo.
+echo [Íê³É] ÒÑ»¹Ô­ÎªÔ­°æÓÎÏ·ÎÄ¼ş¡£
+echo.
+pause
+exit /b 0
+
+:fail
+echo.
+echo [ÌáÊ¾] »¹Ô­Î´ÄÜÍê³É£¬ÇëÏÈ¹Ø±ÕÓÎÏ·ÔÙÊÔ¡£
+echo        ÇëÈ·ÈÏÓÎÏ·Ä¿Â¼ÖĞ´æÔÚ head_keeper.pck.bak ±¸·İ¡£
+echo        Èô±¸·İÈ±Ê§£¬¿ÉÔÚ Steam ÖĞÑéÖ¤ÓÎÏ·ÎÄ¼şÍêÕûĞÔÀ´»Ö¸´Ô­°æ¡£
+echo.
+pause
+exit /b 1

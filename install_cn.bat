@@ -1,41 +1,80 @@
 @echo off
-chcp 65001 >nul
-setlocal
+rem NOTE: keep this file GBK-encoded with CRLF line endings - cmd.exe requires it.
+chcp 936 >nul
+setlocal EnableExtensions
 cd /d "%~dp0"
+rem ¹Ì¶¨ python Êä³ö±àÂë£ºGBK ¿ØÖÆÌ¨ + ¶µµ×²»±ÀÀ£
+set "PYTHONIOENCODING=gbk:backslashreplace"
 
 echo ========================================================
-echo   HeadKeeper Playtest ç®€ä½“ä¸­æ–‡æ±‰åŒ–è¡¥ä¸ - ä¸€é”®å®‰è£…
+echo   HeadKeeper Playtest ¼òÌåÖĞÎÄºº»¯²¹¶¡ - Ò»¼ü°²×°
 echo ========================================================
 echo.
 
-where python >nul 2>nul
-if errorlevel 1 (
-    echo [é”™è¯¯] æœªæ£€æµ‹åˆ° Pythonï¼Œè¯·å…ˆå®‰è£… Python 3.10 æˆ–æ›´é«˜ç‰ˆæœ¬ï¼š
-    echo        https://www.python.org/downloads/
-    echo        ï¼ˆå®‰è£…æ—¶è¯·å‹¾é€‰ "Add Python to PATH"ï¼‰
-    echo.
-    pause
-    exit /b 1
-)
+rem ²éÕÒ¿ÉÓÃµÄ Python 3.10+£ºÓÅÏÈ py Æô¶¯Æ÷£¬¿É±Ü¿ªÎ¢ÈíÉÌµêÕ¼Î»·û
+set "PYEXE="
+py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)" >nul 2>nul
+if not errorlevel 1 goto :use_py_launcher
+python -c "import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)" >nul 2>nul
+if not errorlevel 1 goto :use_python
+goto :no_python
 
-if not "%~1"=="" (
-    echo æ£€æµ‹åˆ°æ‹–æ”¾è·¯å¾„ï¼š%~1
-    python scripts\build_all.py install --game-pck "%~1"
-) else (
-    python scripts\build_all.py install
-)
+:use_py_launcher
+set "PYEXE=py -3"
+goto :check_target
 
-if errorlevel 1 (
-    echo.
-    echo [æç¤º] å¦‚æœæœªè‡ªåŠ¨æ‰¾åˆ°æ¸¸æˆç›®å½•ï¼Œè¯·ç›´æ¥å°† Steam æ¸¸æˆæ–‡ä»¶å¤¹ä¸­çš„
-    echo        head_keeper.pck æ‹–æ”¾åˆ°æœ¬è„šæœ¬ (install_cn.bat) å›¾æ ‡ä¸Šé‡è¯•ã€‚
-    echo.
-    pause
-    exit /b 1
-)
+:use_python
+set "PYEXE=python"
+goto :check_target
 
-echo.
-echo [å®Œæˆ] æ±‰åŒ–è¡¥ä¸å®‰è£…æˆåŠŸï¼ç°åœ¨å¯ä»¥ç›´æ¥é€šè¿‡ Steam å¯åŠ¨æ¸¸æˆã€‚
-echo        æ¸¸æˆå†…é»˜è®¤å³æ˜¾ç¤ºç®€ä½“ä¸­æ–‡ï¼Œæ¸¸ç©æ—¶æŒ‰ä½ Alt å¯ä¸´æ—¶æŸ¥çœ‹è‹±æ–‡åŸæ–‡ã€‚
+:no_python
+echo [´íÎó] Î´¼ì²âµ½ Python 3.10 »ò¸ü¸ß°æ±¾£¬ÇëÏÈ°²×°£º
+echo        https://www.python.org/downloads/
+echo        °²×°Ê±Çë¹´Ñ¡ Add Python to PATH ÕâÒ»Ïî¡£
 echo.
 pause
+exit /b 1
+
+rem ½âÎöÍÏ·Å²ÎÊı£ºÖ§³Ö head_keeper.pck ÎÄ¼ş£¬Ò²Ö§³ÖÖ±½ÓÍÏÓÎÏ·ÎÄ¼ş¼Ğ
+:check_target
+if "%~1"=="" goto :run_auto
+
+set "TARGET=%~f1"
+if exist "%TARGET%\" set "TARGET=%TARGET%\head_keeper.pck"
+if exist "%TARGET%" goto :run_target
+if exist "%TARGET%.bak" goto :run_target
+goto :bad_target
+
+:run_target
+echo ¼ì²âµ½ÍÏ·ÅÂ·¾¶£º%TARGET%
+%PYEXE% scripts\build_all.py install --game-pck "%TARGET%"
+goto :check_result
+
+:bad_target
+echo [´íÎó] ÍÏ·ÅµÄÂ·¾¶ÎŞĞ§£º%TARGET%
+echo        Çë°ÑÓÎÏ·Ä¿Â¼ÀïµÄ head_keeper.pck »òÕû¸öÓÎÏ·ÎÄ¼ş¼ĞÍÏµ½±¾½Å±¾ÉÏ¡£
+echo.
+pause
+exit /b 1
+
+:run_auto
+%PYEXE% scripts\build_all.py install
+
+:check_result
+if errorlevel 1 goto :fail
+
+echo.
+echo [Íê³É] ºº»¯²¹¶¡°²×°³É¹¦£¡ÏÖÔÚ¿ÉÒÔÖ±½ÓÍ¨¹ı Steam Æô¶¯ÓÎÏ·¡£
+echo        ÓÎÏ·ÄÚÄ¬ÈÏ¼´ÏÔÊ¾¼òÌåÖĞÎÄ£¬ÓÎÍæÊ±°´×¡ Alt ¿ÉÁÙÊ±²é¿´Ó¢ÎÄÔ­ÎÄ¡£
+echo.
+pause
+exit /b 0
+
+:fail
+echo.
+echo [ÌáÊ¾] °²×°Î´ÄÜÍê³É£¬ÇëÏÈ¹Ø±ÕÓÎÏ·ÔÙÊÔ¡£
+echo        Èç¹ûÎ´×Ô¶¯ÕÒµ½ÓÎÏ·Ä¿Â¼£¬Çë°Ñ Steam ÓÎÏ·ÎÄ¼ş¼ĞÀïµÄ
+echo        head_keeper.pck ÍÏ·Åµ½ install_cn.bat Í¼±êÉÏÖØÊÔ¡£
+echo.
+pause
+exit /b 1
