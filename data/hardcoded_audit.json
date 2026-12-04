@@ -1,0 +1,162 @@
+[
+  {
+    "path": "Globals/tutorial/tutorial_tip.tscn",
+    "property": "text",
+    "text": "Title",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "Globals/tutorial/tutorial_tip.tscn",
+    "property": "text",
+    "text": "Description",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "Globals/tutorial/tutorial_tip.tscn",
+    "property": "text",
+    "text": "Ok",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "Globals/tutorial/tutorials.tscn",
+    "property": "text",
+    "text": "Tutorial Name",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "resources/acts/acts/act1.tres",
+    "property": "act_name",
+    "text": "Forest",
+    "needs_translation": true,
+    "sibling_script_sets_text": false,
+    "reason": "第一幕资源 act_name 字段写死为 Forest（需检查界面是否显示）"
+  },
+  {
+    "path": "scenes/ActionCards/ActionCardTemplate/action_card_template.tscn",
+    "property": "text",
+    "text": "Description",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/Event/event_scene.tscn",
+    "property": "text",
+    "text": "Title",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/GeneratedLabels/block_damage_label.tscn",
+    "property": "text",
+    "text": "BLOCK",
+    "needs_translation": true,
+    "sibling_script_sets_text": false,
+    "reason": "战斗格挡飘字场景直接写死的英文文本 BLOCK（需检查调用方是否覆写）"
+  },
+  {
+    "path": "scenes/GeneratedLabels/stage_label.tscn",
+    "property": "text",
+    "text": "Stage 0",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/MetaSlot/meta_slot.tscn",
+    "property": "text",
+    "text": "[diag amp=0.0]0[/diag]",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/OptionsPanel/options_panel.tscn",
+    "property": "popup/item_1/text",
+    "text": "English",
+    "needs_translation": true,
+    "sibling_script_sets_text": false,
+    "reason": "语言下拉框显示名，已在 overrides/scenes/OptionsPanel/options_panel.tscn 改为 简体中文"
+  },
+  {
+    "path": "scenes/TopPanel/top_panel.tscn",
+    "property": "text",
+    "text": "Stage 1",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/TopPanel/top_panel.tscn",
+    "property": "text",
+    "text": "Player",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/TopPanel/top_panel.tscn",
+    "property": "text",
+    "text": "The headless",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "顶部栏默认占位文本，运行期按所选角色覆写（仍建议确认是否会短暂露白）"
+  },
+  {
+    "path": "scenes/UI/DynamicTooltip/tip_info.tscn",
+    "property": "text",
+    "text": "Title",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/UI/DynamicTooltip/tip_info.tscn",
+    "property": "text",
+    "text": "Description",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/UI/Modals/confirmation_modal_window.tscn",
+    "property": "text",
+    "text": "Test info line",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/UI/game_button.tscn",
+    "property": "text",
+    "text": "asdasd",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/UI/game_button.tscn",
+    "property": "text",
+    "text": "asdasd",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  },
+  {
+    "path": "scenes/UI/text_panel.tscn",
+    "property": "text",
+    "text": "[center][/center]",
+    "needs_translation": false,
+    "sibling_script_sets_text": false,
+    "reason": "编辑器预览占位符，运行期由脚本通过翻译键/数据动态赋值"
+  }
+]

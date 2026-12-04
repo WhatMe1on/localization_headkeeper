@@ -1,0 +1,164 @@
+[
+  {
+    "height": 48,
+    "png_path": "audit/textures/assets__NinePatchTexture__9patch_transparent.png",
+    "res_path": "res://assets/NinePatchTexture/9patch_transparent.png",
+    "width": 48
+  },
+  {
+    "height": 46,
+    "png_path": "audit/textures/assets__NinePatchTexture__ButtonLayout.png",
+    "res_path": "res://assets/NinePatchTexture/ButtonLayout.png",
+    "width": 46
+  },
+  {
+    "height": 62,
+    "png_path": "audit/textures/assets__NinePatchTexture__Dialog.png",
+    "res_path": "res://assets/NinePatchTexture/Dialog.png",
+    "width": 62
+  },
+  {
+    "height": 48,
+    "png_path": "audit/textures/assets__NinePatchTexture__tip_bg.png",
+    "res_path": "res://assets/NinePatchTexture/tip_bg.png",
+    "width": 48
+  },
+  {
+    "height": 48,
+    "png_path": "audit/textures/assets__NinePatchTexture__tip_bg_dark.png",
+    "res_path": "res://assets/NinePatchTexture/tip_bg_dark.png",
+    "width": 48
+  },
+  {
+    "height": 92,
+    "png_path": "audit/textures/assets__Shop__RemoveDominoBtn.png",
+    "res_path": "res://assets/Shop/RemoveDominoBtn.png",
+    "width": 76
+  },
+  {
+    "height": 90,
+    "png_path": "audit/textures/assets__Tutor__arrow_tutor.png",
+    "res_path": "res://assets/Tutor/arrow_tutor.png",
+    "width": 48
+  },
+  {
+    "height": 362,
+    "png_path": "audit/textures/assets__Tutor__tutor_board_bonuses.png",
+    "res_path": "res://assets/Tutor/tutor_board_bonuses.png",
+    "width": 608
+  },
+  {
+    "height": 364,
+    "png_path": "audit/textures/assets__Tutor__tutor_matching_tiles.png",
+    "res_path": "res://assets/Tutor/tutor_matching_tiles.png",
+    "width": 608
+  },
+  {
+    "height": 364,
+    "png_path": "audit/textures/assets__Tutor__tutor_rotating_returning.png",
+    "res_path": "res://assets/Tutor/tutor_rotating_returning.png",
+    "width": 608
+  },
+  {
+    "height": 364,
+    "png_path": "audit/textures/assets__Tutor__tutor_starting_slot.png",
+    "res_path": "res://assets/Tutor/tutor_starting_slot.png",
+    "width": 608
+  },
+  {
+    "height": 32,
+    "png_path": "audit/textures/assets__UI__Buttons__BackBtn.png",
+    "res_path": "res://assets/UI/Buttons/BackBtn.png",
+    "width": 48
+  },
+  {
+    "height": 48,
+    "png_path": "audit/textures/assets__UI__Buttons__BigMenuButton.png",
+    "res_path": "res://assets/UI/Buttons/BigMenuButton.png",
+    "width": 128
+  },
+  {
+    "height": 25,
+    "png_path": "audit/textures/assets__UI__Buttons__EndTurnButton3.png",
+    "res_path": "res://assets/UI/Buttons/EndTurnButton3.png",
+    "width": 96
+  },
+  {
+    "height": 34,
+    "png_path": "audit/textures/assets__UI__Buttons__battle_button.png",
+    "res_path": "res://assets/UI/Buttons/battle_button.png",
+    "width": 34
+  },
+  {
+    "height": 276,
+    "png_path": "audit/textures/assets__UI__Buttons__ui_back_batlle.png",
+    "res_path": "res://assets/UI/Buttons/ui_back_batlle.png",
+    "width": 180
+  },
+  {
+    "height": 25,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__ExitButton.png",
+    "res_path": "res://assets/UI/OptionsMenu/ExitButton.png",
+    "width": 25
+  },
+  {
+    "height": 25,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__GiveUpBtnTest.png",
+    "res_path": "res://assets/UI/OptionsMenu/GiveUpBtnTest.png",
+    "width": 144
+  },
+  {
+    "height": 168,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__OptionsBack.png",
+    "res_path": "res://assets/UI/OptionsMenu/OptionsBack.png",
+    "width": 192
+  },
+  {
+    "height": 25,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__OptionsButton.png",
+    "res_path": "res://assets/UI/OptionsMenu/OptionsButton.png",
+    "width": 25
+  },
+  {
+    "height": 25,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__OptionsPlayButton.png",
+    "res_path": "res://assets/UI/OptionsMenu/OptionsPlayButton.png",
+    "width": 25
+  },
+  {
+    "height": 20,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__Slider__Grabber2.png",
+    "res_path": "res://assets/UI/OptionsMenu/Slider/Grabber2.png",
+    "width": 11
+  },
+  {
+    "height": 12,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__Slider__SliderBack.png",
+    "res_path": "res://assets/UI/OptionsMenu/Slider/SliderBack.png",
+    "width": 144
+  },
+  {
+    "height": 12,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__Slider__SliderBar.png",
+    "res_path": "res://assets/UI/OptionsMenu/Slider/SliderBar.png",
+    "width": 144
+  },
+  {
+    "height": 4,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__arr_menu.png",
+    "res_path": "res://assets/UI/OptionsMenu/arr_menu.png",
+    "width": 7
+  },
+  {
+    "height": 39,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__gravura.png",
+    "res_path": "res://assets/UI/OptionsMenu/gravura.png",
+    "width": 65
+  },
+  {
+    "height": 6,
+    "png_path": "audit/textures/assets__UI__OptionsMenu__menu_line.png",
+    "res_path": "res://assets/UI/OptionsMenu/menu_line.png",
+    "width": 6
+  }
+]

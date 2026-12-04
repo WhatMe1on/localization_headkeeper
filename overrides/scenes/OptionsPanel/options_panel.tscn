@@ -1,0 +1,404 @@
+[gd_scene format=3 uid="uid://csbo55doneg6b"]
+
+[ext_resource type="Script" uid="uid://co3n6566yjfoi" path="res://scenes/OptionsPanel/options_panel.gd" id="1_6b8f5"]
+[ext_resource type="Theme" uid="uid://davkwt5hr65jn" path="res://main.theme" id="3_04qni"]
+[ext_resource type="Script" uid="uid://dv22ck7hp0375" path="res://resources/ui/game_option_button.gd" id="4_04qni"]
+[ext_resource type="PackedScene" uid="uid://b6kg1e5g2wvsm" path="res://scenes/VolumeSlider/volume_slider.tscn" id="4_2427u"]
+[ext_resource type="Texture2D" uid="uid://cefmfk54vppwl" path="res://assets/UI/NPR/npr_tooltip2.png" id="5_c4gfu"]
+[ext_resource type="PackedScene" uid="uid://ddpmj3a51u373" path="res://scenes/UI/game_button.tscn" id="6_2427u"]
+[ext_resource type="Texture2D" uid="uid://deyftad8gm5sx" path="res://assets/UI/TopBar/button_setting.png" id="7_04qni"]
+[ext_resource type="PackedScene" uid="uid://bo8xaqmke5324" path="res://scenes/UI/icon_button.tscn" id="7_2427u"]
+[ext_resource type="Texture2D" uid="uid://mjo560ccfs37" path="res://assets/UI/OptionsMenu/ExitButton.png" id="7_u731j"]
+[ext_resource type="PackedScene" uid="uid://bbb2lcv1nwete" path="res://scenes/UI/settings_section_hbox.tscn" id="9_c4gfu"]
+[ext_resource type="Texture2D" uid="uid://bnhs0mc8p1xu7" path="res://assets/UI/OptionsMenu/gravura.png" id="9_hs11i"]
+[ext_resource type="Resource" uid="uid://ctl36vkopcjs6" path="res://resources/audio/sounds/ui/option_btn_open.tres" id="20_open"]
+[ext_resource type="Resource" uid="uid://dxhg2ta145lnd" path="res://resources/audio/sounds/ui/option_btn_close.tres" id="21_close"]
+[ext_resource type="Resource" uid="uid://bb3c1q7of7e74" path="res://resources/audio/sounds/ui/options_btn_hover.tres" id="22_hover"]
+[ext_resource type="Texture2D" uid="uid://dkx2gyy8n2fqm" path="res://assets/UI/OptionsMenu/GiveUpBtnTest.png" id="23_frame"]
+[ext_resource type="Texture2D" uid="uid://c1q6x68vxnsce" path="res://assets/UI/OptionsMenu/arr_menu.png" id="24_arrow"]
+[ext_resource type="FontFile" uid="uid://cdr1gk3kbvdd4" path="res://assets/Fonts/Vollda-Bold.otf" id="25_font"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_language_focus"]
+texture = ExtResource("23_frame")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.2, 1.2, 1.2, 1)
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_language_button"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("23_frame")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_language_hover"]
+bg_color = Color(0.18, 0.25, 0.29, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_language_popup"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+texture = ExtResource("23_frame")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.86, 0.88, 0.9, 1)
+
+[sub_resource type="Theme" id="Theme_language_dropdown"]
+default_font = ExtResource("25_font")
+default_font_size = 9
+OptionButton/colors/font_color = Color(0.94, 0.93, 0.86, 1)
+OptionButton/colors/font_focus_color = Color(0.94, 0.93, 0.86, 1)
+OptionButton/colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+OptionButton/colors/font_outline_color = Color(0, 0, 0, 1)
+OptionButton/colors/font_pressed_color = Color(0.94, 0.93, 0.86, 1)
+OptionButton/constants/arrow_margin = 12
+OptionButton/constants/outline_size = 1
+OptionButton/icons/arrow = ExtResource("24_arrow")
+OptionButton/styles/focus = SubResource("StyleBoxTexture_language_focus")
+OptionButton/styles/hover = SubResource("StyleBoxTexture_language_button")
+OptionButton/styles/hover_pressed = SubResource("StyleBoxTexture_language_button")
+OptionButton/styles/normal = SubResource("StyleBoxTexture_language_button")
+OptionButton/styles/pressed = SubResource("StyleBoxTexture_language_button")
+PopupMenu/colors/font_color = Color(0.94, 0.93, 0.86, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+PopupMenu/colors/font_outline_color = Color(0, 0, 0, 1)
+PopupMenu/constants/item_start_padding = 0
+PopupMenu/constants/outline_size = 1
+PopupMenu/constants/v_separation = 3
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_language_hover")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_language_popup")
+
+[node name="OptionsPanel" type="MarginContainer" unique_id=1629231814]
+z_index = 100
+custom_minimum_size = Vector2(250, 0)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -2.5
+offset_bottom = 2.5
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_04qni")
+script = ExtResource("1_6b8f5")
+open_sound = ExtResource("20_open")
+close_sound = ExtResource("21_close")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=883642749]
+modulate = Color(1, 1, 1, 0.5411765)
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="OptionsPanel" type="MarginContainer" parent="." unique_id=1586685150]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="NinePatchRect" type="NinePatchRect" parent="OptionsPanel" unique_id=1291626580]
+layout_mode = 2
+texture = ExtResource("5_c4gfu")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsPanel" unique_id=453947575]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPanel/MarginContainer" unique_id=1432786771]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsPanel/MarginContainer/VBoxContainer" unique_id=1320898083]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/MarginContainer" unique_id=516794430]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TitleLabel" type="Label" parent="OptionsPanel/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1470405959]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "ID_MENU"
+
+[node name="OptionsButton" parent="OptionsPanel/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1254142979 instance=ExtResource("7_2427u")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("7_u731j")
+tooltip = "TT_SETTINGS"
+hover_sound_cooldown = 0.5
+ui_sound_click = 0
+ui_sound_hover = 0
+raw_sound_hover = ExtResource("22_hover")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="OptionsPanel/MarginContainer/VBoxContainer" unique_id=1118963684]
+custom_minimum_size = Vector2(150, 291)
+layout_mode = 2
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer" unique_id=705490757]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 9
+
+[node name="MainSection" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=574193050 instance=ExtResource("9_c4gfu")]
+layout_mode = 2
+text = "ID_LANG"
+
+[node name="LanguageOptionButton" type="OptionButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MainSection" unique_id=1575773258]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme = SubResource("Theme_language_dropdown")
+selected = 0
+item_count = 2
+popup/item_0/text = "Русский"
+popup/item_0/id = 1
+popup/item_1/text = "简体中文"
+popup/item_1/id = 0
+script = ExtResource("4_04qni")
+
+[node name="SfxSection" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=918331125 instance=ExtResource("9_c4gfu")]
+layout_mode = 2
+text = "ID_SFX"
+
+[node name="SfxLabel" type="Label" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SfxSection" unique_id=334658054]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_04qni")
+theme_type_variation = &"MenuLabel"
+theme_override_font_sizes/font_size = 9
+text = "ID_SFX_VOLUME"
+
+[node name="SfxSlider" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SfxSection" unique_id=1484721557 instance=ExtResource("4_2427u")]
+layout_mode = 2
+value = 0.5
+bus_name = "SFX"
+
+[node name="MusicLabel" type="Label" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SfxSection" unique_id=1523791938]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_04qni")
+theme_type_variation = &"MenuLabel"
+theme_override_font_sizes/font_size = 9
+text = "ID_MUSIC_VOLUME"
+
+[node name="MusicSlider" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SfxSection" unique_id=273278515 instance=ExtResource("4_2427u")]
+layout_mode = 2
+value = 0.5
+bus_name = "Music"
+
+[node name="OtherSettingsSection" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1506775471 instance=ExtResource("9_c4gfu")]
+layout_mode = 2
+text = "ID_SETTINGS"
+
+[node name="NudityCheckBox" type="CheckBox" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/OtherSettingsSection" unique_id=1321475719]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ID_NUDITY"
+
+[node name="VSyncCheckBox" type="CheckBox" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/OtherSettingsSection" unique_id=761141182]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ID_VSYNC"
+
+[node name="ExitOptionsHBoxContainer" type="HBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1672617903]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="SurrenderVBox" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer" unique_id=1970080216]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer/SurrenderVBox" unique_id=1004693626]
+layout_mode = 2
+texture = ExtResource("9_hs11i")
+stretch_mode = 3
+
+[node name="SurrenderButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer/SurrenderVBox" unique_id=1864182462 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+modulate = Color(0.4117647, 0.4117647, 0.4117647, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ID_SURRENDER"
+font_size = 3
+disabled = true
+
+[node name="ExitVBox" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer" unique_id=1517998260]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer/ExitVBox" unique_id=769078436]
+layout_mode = 2
+texture = ExtResource("9_hs11i")
+stretch_mode = 3
+
+[node name="ExitButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer/ExitVBox" unique_id=511940129 instance=ExtResource("6_2427u")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ID_EXIT"
+font_size = 3
+
+[node name="DebugSection" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1923770945 instance=ExtResource("9_c4gfu")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Отладка"
+
+[node name="MetaBox" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=799384562]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="DevMetaCancelButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MetaBox" unique_id=885226573 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Сбросить"
+font_size = 3
+
+[node name="DevChangeBoardGenerationButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MetaBox" unique_id=1962251000 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(134, 48)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Рандомные поля: вкл"
+font_size = 2
+
+[node name="MapBox" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=1366646638]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="DevMapRegenButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MapBox" unique_id=771409310 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ID_MAP_GENERATE"
+font_size = 3
+
+[node name="DevMapFreeChoiceButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MapBox" unique_id=1100090417 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(166, 0)
+layout_mode = 2
+text = "Свободный выбор: выкл"
+font_size = 3
+
+[node name="ShopBox" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=767927855]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="DevShopRegenButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/ShopBox" unique_id=268884363 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Перегенерить"
+font_size = 3
+
+[node name="DevShopAddMoneyButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/ShopBox" unique_id=321667550 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Добавить 1000 золота"
+font_size = 3
+
+[node name="BattleBox" type="VBoxContainer" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=456566183]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="WinButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/BattleBox" unique_id=351959102 instance=ExtResource("6_2427u")]
+layout_mode = 2
+text = "ID_DEBUG_WIN"
+font_size = 3
+
+[node name="DevTestButton" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=2099861147 instance=ExtResource("6_2427u")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "ID_TEST_BTN"
+font_size = 3
+
+[node name="NewCraftCheckBox" type="CheckBox" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=432743523]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "ID_OPTIONS_NEW_CRAFT"
+
+[node name="CraftOnlyEmptyCellsCheckBox" type="CheckBox" parent="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection" unique_id=846043431]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Крафт: Только пустые ячейки"
+
+[node name="MenuMarginContainer" type="MarginContainer" parent="." unique_id=1936665833]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 82)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+
+[node name="MenuButton" parent="MenuMarginContainer" unique_id=963099234 instance=ExtResource("7_2427u")]
+layout_mode = 2
+size_flags_horizontal = 8
+texture = ExtResource("7_04qni")
+tooltip = "TT_SETTINGS"
+hover_sound_cooldown = 0.5
+ui_sound_click = 0
+ui_sound_hover = 0
+raw_sound_hover = ExtResource("22_hover")
+
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="item_selected" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/MainSection/LanguageOptionButton" to="." method="_on_language_option_button_item_selected"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer/SurrenderVBox/SurrenderButton" to="." method="_on_surrender_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ExitOptionsHBoxContainer/ExitVBox/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MetaBox/DevMetaCancelButton" to="." method="_on_dev_meta_cancel_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MetaBox/DevChangeBoardGenerationButton" to="." method="_on_dev_change_board_generation_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MapBox/DevMapRegenButton" to="." method="_on_dev_map_regen_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/MapBox/DevMapFreeChoiceButton" to="." method="_on_dev_map_free_choice_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/ShopBox/DevShopRegenButton" to="." method="_on_dev_shop_regen_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/ShopBox/DevShopAddMoneyButton" to="." method="_on_dev_shop_add_money_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/BattleBox/WinButton" to="." method="_on_win_button_pressed"]
+[connection signal="pressed" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/DevTestButton" to="." method="_on_dev_test_button_pressed"]
+[connection signal="toggled" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/NewCraftCheckBox" to="." method="_on_new_craft_check_box_toggled"]
+[connection signal="toggled" from="OptionsPanel/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DebugSection/CraftOnlyEmptyCellsCheckBox" to="." method="_on_craft_only_empty_cells_check_box_toggled"]
+[connection signal="pressed" from="MenuMarginContainer/MenuButton" to="." method="_on_menu_button_pressed"]
